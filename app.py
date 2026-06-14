@@ -18,19 +18,19 @@ def _():
 def _(Path):
     parent_folder = Path(__file__).parent
     json_filepath = parent_folder / "json" / "index.json"
-    return json_filepath, parent_folder
+    json_url = 'https://raw.githubusercontent.com/starchildluke/randomyles/refs/heads/main/json/index.json'
+    return json_filepath, json_url, parent_folder
 
 
 @app.cell
-def _(mo, parent_folder):
-    mo.md(str(parent_folder))
-    return
-
-
-@app.cell
-def _(json, json_filepath):
-    with open(json_filepath, 'r') as f:
-        idx = json.load(f)
+def _(json, json_filepath, json_url, parent_folder):
+    if parent_folder.exists():
+        with open(json_filepath, 'r') as f:
+            idx = json.load(f)
+    else:
+        import urllib
+        with urllib.request.urlopen(json_url) as response:
+            idx = json.loads(response.read())
     return (idx,)
 
 
