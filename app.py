@@ -9,28 +9,21 @@ def _():
     import marimo as mo
     import random
     import json
-    from pathlib import Path
+    import urllib
 
-    return Path, json, mo, random
+    return json, mo, random, urllib
 
 
 @app.cell
-def _(Path):
-    parent_folder = Path(__file__).parent
-    json_filepath = parent_folder / "json" / "index.json"
+def _():
     json_url = 'https://raw.githubusercontent.com/starchildluke/randomyles/refs/heads/main/json/index.json'
-    return json_filepath, json_url, parent_folder
+    return (json_url,)
 
 
 @app.cell
-def _(json, json_filepath, json_url, parent_folder):
-    if parent_folder.exists():
-        with open(json_filepath, 'r') as f:
-            idx = json.load(f)
-    else:
-        import urllib
-        with urllib.request.urlopen(json_url) as response:
-            idx = json.loads(response.read())
+def _(json, json_url, urllib):
+    with urllib.request.urlopen(json_url) as response:
+        idx = json.loads(response.read())
     return (idx,)
 
 
