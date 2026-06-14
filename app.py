@@ -17,12 +17,13 @@ def _():
 @app.cell
 def _(Path):
     parent_folder = Path(__file__).parent
-    return (parent_folder,)
+    json_filepath = parent_folder / "json" / "index.json"
+    return (json_filepath,)
 
 
 @app.cell
-def _(json, parent_folder):
-    with open(f'{parent_folder}/json/index.json', 'r') as f:
+def _(json, json_filepath):
+    with open(json_filepath, 'r') as f:
         idx = json.load(f)
     return (idx,)
 
