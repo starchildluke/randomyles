@@ -18,7 +18,13 @@ def _():
 def _(Path):
     parent_folder = Path(__file__).parent
     json_filepath = parent_folder / "json" / "index.json"
-    return (json_filepath,)
+    return json_filepath, parent_folder
+
+
+@app.cell
+def _(mo, parent_folder):
+    mo.md(str(parent_folder))
+    return
 
 
 @app.cell
